@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UI Prototype</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body {
+        margin: 0;
+        background: radial-gradient(1000px 700px at 15% 10%, rgba(124, 92, 255, 0.18), transparent 55%),
+          radial-gradient(900px 680px at 85% 20%, rgba(77, 226, 198, 0.14), transparent 55%),
+          radial-gradient(980px 720px at 40% 95%, rgba(57, 184, 255, 0.12), transparent 60%),
+          #05070c;
+      }
+      iframe {
+        width: 375px;
+        height: 812px;
+        border: 0;
+        border-radius: 18px;
+        overflow: hidden;
+        background: transparent;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="mx-auto max-w-[1200px] p-8">
+      <div class="flex flex-wrap justify-center gap-8">
+        <iframe title="Dashboard" src="./dashboard.html"></iframe>
+        <iframe title="Training" src="./workout.html"></iframe>
+        <iframe title="Sleep" src="./sleep.html"></iframe>
+        <iframe title="Nutrition" src="./nutrition.html"></iframe>
+      </div>
+    </div>
+  </body>
+</html>
+

@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>睡眠质量分析</title>
+    <script>
+      tailwind = {
+        config: {
+          theme: {
+            extend: {
+              colors: {
+                ink: "#0B1220",
+                glass: "rgba(255,255,255,0.08)",
+                stroke: "rgba(255,255,255,0.14)",
+                neon: { 500: "#4DE2C6", 600: "#2BD6B7" },
+                aurora: { 500: "#7C5CFF", 600: "#5B3BFF" },
+                rose: { 500: "#FF4D7D" },
+                sky: { 500: "#39B8FF" },
+                sun: { 500: "#FFCC4A" },
+              },
+              boxShadow: {
+                "soft-xl":
+                  "0 24px 60px rgba(0,0,0,0.45), 0 1px 0 rgba(255,255,255,0.06) inset",
+                "glass-md":
+                  "0 12px 30px rgba(0,0,0,0.35), 0 1px 0 rgba(255,255,255,0.08) inset",
+                "glass-sm":
+                  "0 10px 20px rgba(0,0,0,0.28), 0 1px 0 rgba(255,255,255,0.08) inset",
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      referrerpolicy="no-referrer"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        color-scheme: dark;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: radial-gradient(900px 700px at 20% 12%, rgba(124, 92, 255, 0.28), transparent 55%),
+          radial-gradient(800px 680px at 80% 20%, rgba(57, 184, 255, 0.22), transparent 55%),
+          radial-gradient(900px 720px at 40% 95%, rgba(77, 226, 198, 0.12), transparent 60%),
+          #070B12;
+        font-family: ui-sans-serif, system-ui, -apple-system, "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue",
+          Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      }
+      .phone {
+        width: 375px;
+        height: 812px;
+        border-radius: 34px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        box-shadow: 0 40px 120px rgba(0, 0, 0, 0.65);
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+        position: relative;
+        overflow: hidden;
+      }
+      .noise {
+        position: absolute;
+        inset: 0;
+        background-image: url("https://images.unsplash.com/photo-1481278403982-f2d9f387cdcc?auto=format&fit=crop&w=900&q=40");
+        opacity: 0.07;
+        mix-blend-mode: overlay;
+        filter: grayscale(1) contrast(1.2);
+        transform: scale(1.1);
+        pointer-events: none;
+      }
+      .micro {
+        transition: transform 180ms ease, box-shadow 220ms ease, background-color 220ms ease;
+      }
+      .micro:hover {
+        transform: translateY(-1px) scale(1.02);
+      }
+      .micro:active {
+        transform: translateY(0px) scale(0.99);
+      }
+      .halo {
+        transition: box-shadow 260ms ease, border-color 260ms ease, background-color 260ms ease;
+        outline: none;
+      }
+      .halo:focus {
+        box-shadow: 0 0 0 3px rgba(124, 92, 255, 0.18), 0 0 0 10px rgba(57, 184, 255, 0.12),
+          0 18px 50px rgba(0, 0, 0, 0.45);
+        border-color: rgba(124, 92, 255, 0.35);
+      }
+      .scrollbar::-webkit-scrollbar {
+        width: 10px;
+      }
+      .scrollbar::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 999px;
+        border: 3px solid rgba(0, 0, 0, 0);
+        background-clip: padding-box;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="phone">
+      <div class="noise"></div>
+
+      <div class="absolute inset-0">
+        <div class="absolute -top-24 -left-24 h-72 w-72 rounded-full bg-aurora-600/28 blur-3xl"></div>
+        <div class="absolute -top-24 -right-24 h-72 w-72 rounded-full bg-sky-500/22 blur-3xl"></div>
+        <div class="absolute -bottom-24 left-10 h-72 w-72 rounded-full bg-neon-600/16 blur-3xl"></div>
+      </div>
+
+      <div class="relative flex h-full flex-col">
+        <div class="px-5 pt-4">
+          <div class="flex items-center justify-between text-white/80">
+            <div class="text-[13px] font-semibold tracking-wide">9:41</div>
+            <div class="flex items-center gap-2 text-[12px]">
+              <i class="fa-solid fa-signal"></i>
+              <i class="fa-solid fa-wifi"></i>
+              <div class="flex items-center gap-1">
+                <i class="fa-solid fa-battery-three-quarters"></i>
+                <span class="text-white/60">82%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 flex items-center justify-between">
+            <div>
+              <div class="text-[12px] text-white/60">Sleep</div>
+              <div class="mt-1 text-[22px] font-semibold text-white">Quality Analysis</div>
+            </div>
+            <button class="micro halo flex h-10 w-10 items-center justify-center rounded-full border border-white/12 bg-white/6 text-white/80 shadow-glass-md">
+              <i class="fa-solid fa-calendar-days"></i>
+            </button>
+          </div>
+
+          <div class="mt-4 flex items-center gap-2">
+            <button class="micro halo rounded-full border border-white/10 bg-white/5 px-4 py-2 text-[12px] text-white/70 shadow-glass-sm">
+              <i class="fa-solid fa-chevron-left mr-2 text-white/45"></i>
+              Wed
+            </button>
+            <button class="micro halo rounded-full border border-aurora-600/45 bg-aurora-600/16 px-4 py-2 text-[12px] text-white shadow-glass-sm">
+              Thu
+            </button>
+            <button class="micro halo rounded-full border border-white/10 bg-white/5 px-4 py-2 text-[12px] text-white/70 shadow-glass-sm">
+              Fri
+              <i class="fa-solid fa-chevron-right ml-2 text-white/45"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-4 flex-1 overflow-hidden px-5 pb-5">
+          <div class="scrollbar h-full overflow-y-auto pr-1">
+            <div class="micro rounded-3xl border border-white/12 bg-white/6 p-4 shadow-soft-xl">
+              <div class="flex items-start justify-between">
+                <div>
+                  <div class="text-[13px] text-white/65">Sleep Score</div>
+                  <div class="mt-1 flex items-end gap-2">
+                    <div class="text-[34px] font-semibold text-white">91</div>
+                    <div class="pb-1 text-[12px] text-neon-500">Restored</div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] text-white/65">
+                    <i class="fa-regular fa-moon mr-2 text-white/60"></i>
+                    7h 52m
+                  </span>
+                </div>
+              </div>
+
+              <div class="mt-4 rounded-2xl border border-white/10 bg-white/5 p-3">
+                <div class="flex items-center justify-between text-[11px] text-white/55">
+                  <span>Stages</span>
+                  <span>23:18 → 07:10</span>
+                </div>
+                <div class="mt-3">
+                  <div class="flex h-10 w-full overflow-hidden rounded-xl bg-white/8">
+                    <div class="h-full w-[14%] bg-sky-500/60"></div>
+                    <div class="h-full w-[36%] bg-aurora-600/55"></div>
+                    <div class="h-full w-[42%] bg-neon-600/40"></div>
+                    <div class="h-full w-[8%] bg-white/12"></div>
+                  </div>
+                  <div class="mt-3 grid grid-cols-4 gap-2 text-[10px] text-white/50">
+                    <div class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-sky-500/70"></span>REM</div>
+                    <div class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-aurora-600/70"></span>Deep</div>
+                    <div class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-neon-600/60"></span>Light</div>
+                    <div class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-white/25"></span>Awake</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-4 grid grid-cols-3 gap-2">
+                <div class="rounded-2xl border border-white/10 bg-white/5 p-3 shadow-glass-sm">
+                  <div class="text-[11px] text-white/55">Resting HR</div>
+                  <div class="mt-2 flex items-center gap-2">
+                    <i class="fa-solid fa-heart-pulse text-rose-500"></i>
+                    <div class="text-[14px] font-semibold text-white">56</div>
+                  </div>
+                </div>
+                <div class="rounded-2xl border border-white/10 bg-white/5 p-3 shadow-glass-sm">
+                  <div class="text-[11px] text-white/55">Resp</div>
+                  <div class="mt-2 flex items-center gap-2">
+                    <i class="fa-solid fa-lungs text-sky-500"></i>
+                    <div class="text-[14px] font-semibold text-white">14.2</div>
+                  </div>
+                </div>
+                <div class="rounded-2xl border border-white/10 bg-white/5 p-3 shadow-glass-sm">
+                  <div class="text-[11px] text-white/55">SpO₂</div>
+                  <div class="mt-2 flex items-center gap-2">
+                    <i class="fa-solid fa-droplet text-neon-500"></i>
+                    <div class="text-[14px] font-semibold text-white">98%</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 micro rounded-3xl border border-white/12 bg-white/6 p-4 shadow-glass-md">
+              <div class="flex items-center justify-between">
+                <div class="text-[13px] font-semibold text-white">7-day Trend</div>
+                <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] text-white/65">Score</span>
+              </div>
+              <div class="mt-3 rounded-2xl border border-white/10 bg-white/5 p-3">
+                <svg viewBox="0 0 240 90" class="h-24 w-full">
+                  <defs>
+                    <linearGradient id="trend" x1="0" x2="1">
+                      <stop offset="0%" stop-color="rgba(124,92,255,0.85)" />
+                      <stop offset="60%" stop-color="rgba(57,184,255,0.75)" />
+                      <stop offset="100%" stop-color="rgba(77,226,198,0.75)" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M10,62 C40,48 58,52 82,40 C110,26 130,44 156,34 C184,24 196,20 230,22"
+                    fill="none"
+                    stroke="url(#trend)"
+                    stroke-width="4"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M10,62 C40,48 58,52 82,40 C110,26 130,44 156,34 C184,24 196,20 230,22 L230,90 L10,90 Z"
+                    fill="rgba(124,92,255,0.10)"
+                  />
+                  <circle cx="230" cy="22" r="5" fill="rgba(77,226,198,0.95)" />
+                </svg>
+                <div class="mt-2 flex items-center justify-between text-[11px] text-white/45">
+                  <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 micro rounded-3xl border border-white/12 bg-white/6 p-4 shadow-glass-md">
+              <div class="flex items-center justify-between">
+                <div class="text-[13px] font-semibold text-white">Insights</div>
+                <button class="halo rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] text-white/65">Details</button>
+              </div>
+
+              <div class="mt-3 space-y-3">
+                <div class="rounded-2xl border border-white/10 bg-white/5 p-3">
+                  <div class="flex items-start gap-3">
+                    <div class="flex h-10 w-10 items-center justify-center rounded-2xl border border-white/10 bg-white/5">
+                      <i class="fa-solid fa-wind text-sky-500"></i>
+                    </div>
+                    <div class="flex-1">
+                      <div class="text-[12px] font-semibold text-white">Breathing Stability</div>
+                      <div class="mt-0.5 text-[11px] text-white/45">Respiration was consistent; no notable disruptions.</div>
+                    </div>
+                    <span class="text-[11px] text-neon-500">+</span>
+                  </div>
+                </div>
+                <div class="rounded-2xl border border-white/10 bg-white/5 p-3">
+                  <div class="flex items-start gap-3">
+                    <div class="flex h-10 w-10 items-center justify-center rounded-2xl border border-white/10 bg-white/5">
+                      <i class="fa-solid fa-mug-hot text-sun-500"></i>
+                    </div>
+                    <div class="flex-1">
+                      <div class="text-[12px] font-semibold text-white">Caffeine Window</div>
+                      <div class="mt-0.5 text-[11px] text-white/45">Avoid caffeine after 14:00 to protect deep sleep.</div>
+                    </div>
+                    <span class="text-[11px] text-white/45">2pm</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 h-20"></div>
+          </div>
+        </div>
+
+        <div class="absolute bottom-0 left-0 right-0 px-6 pb-5">
+          <div class="rounded-3xl border border-white/12 bg-white/8 p-2 shadow-soft-xl backdrop-blur-xl">
+            <div class="grid grid-cols-4">
+              <button class="micro halo flex flex-col items-center gap-1 rounded-2xl py-2 text-white/75">
+                <i class="fa-solid fa-chart-simple"></i>
+                <span class="text-[10px] text-white/60">Dashboard</span>
+              </button>
+              <button class="micro halo flex flex-col items-center gap-1 rounded-2xl py-2 text-white/75">
+                <i class="fa-solid fa-dumbbell"></i>
+                <span class="text-[10px] text-white/60">Training</span>
+              </button>
+              <button class="micro halo flex flex-col items-center gap-1 rounded-2xl py-2 text-white">
+                <i class="fa-solid fa-bed text-aurora-600"></i>
+                <span class="text-[10px] text-white/70">Sleep</span>
+              </button>
+              <button class="micro halo flex flex-col items-center gap-1 rounded-2xl py-2 text-white/75">
+                <i class="fa-solid fa-utensils"></i>
+                <span class="text-[10px] text-white/60">Nutrition</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
+

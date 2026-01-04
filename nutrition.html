@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>营养管理</title>
+    <script>
+      tailwind = {
+        config: {
+          theme: {
+            extend: {
+              colors: {
+                ink: "#0B1220",
+                glass: "rgba(255,255,255,0.08)",
+                stroke: "rgba(255,255,255,0.14)",
+                neon: { 500: "#4DE2C6", 600: "#2BD6B7" },
+                aurora: { 500: "#7C5CFF", 600: "#5B3BFF" },
+                rose: { 500: "#FF4D7D" },
+                sky: { 500: "#39B8FF" },
+                sun: { 500: "#FFCC4A" },
+              },
+              boxShadow: {
+                "soft-xl":
+                  "0 24px 60px rgba(0,0,0,0.45), 0 1px 0 rgba(255,255,255,0.06) inset",
+                "glass-md":
+                  "0 12px 30px rgba(0,0,0,0.35), 0 1px 0 rgba(255,255,255,0.08) inset",
+                "glass-sm":
+                  "0 10px 20px rgba(0,0,0,0.28), 0 1px 0 rgba(255,255,255,0.08) inset",
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      referrerpolicy="no-referrer"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        color-scheme: dark;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: radial-gradient(900px 700px at 20% 12%, rgba(77, 226, 198, 0.22), transparent 55%),
+          radial-gradient(800px 680px at 80% 20%, rgba(255, 204, 74, 0.18), transparent 55%),
+          radial-gradient(900px 720px at 40% 95%, rgba(124, 92, 255, 0.18), transparent 60%),
+          #070B12;
+        font-family: ui-sans-serif, system-ui, -apple-system, "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue",
+          Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      }
+      .phone {
+        width: 375px;
+        height: 812px;
+        border-radius: 34px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        box-shadow: 0 40px 120px rgba(0, 0, 0, 0.65);
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+        position: relative;
+        overflow: hidden;
+      }
+      .noise {
+        position: absolute;
+        inset: 0;
+        background-image: url("https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=900&q=40");
+        opacity: 0.07;
+        mix-blend-mode: overlay;
+        filter: grayscale(1) contrast(1.2);
+        transform: scale(1.1);
+        pointer-events: none;
+      }
+      .micro {
+        transition: transform 180ms ease, box-shadow 220ms ease, background-color 220ms ease;
+      }
+      .micro:hover {
+        transform: translateY(-1px) scale(1.02);
+      }
+      .micro:active {
+        transform: translateY(0px) scale(0.99);
+      }
+      .halo {
+        transition: box-shadow 260ms ease, border-color 260ms ease, background-color 260ms ease;
+        outline: none;
+      }
+      .halo:focus {
+        box-shadow: 0 0 0 3px rgba(77, 226, 198, 0.18), 0 0 0 10px rgba(255, 204, 74, 0.10),
+          0 18px 50px rgba(0, 0, 0, 0.45);
+        border-color: rgba(77, 226, 198, 0.35);
+      }
+      .scrollbar::-webkit-scrollbar {
+        width: 10px;
+      }
+      .scrollbar::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 999px;
+        border: 3px solid rgba(0, 0, 0, 0);
+        background-clip: padding-box;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="phone">
+      <div class="noise"></div>
+
+      <div class="absolute inset-0">
+        <div class="absolute -top-24 -left-24 h-72 w-72 rounded-full bg-neon-600/24 blur-3xl"></div>
+        <div class="absolute -top-24 -right-24 h-72 w-72 rounded-full bg-sun-500/18 blur-3xl"></div>
+        <div class="absolute -bottom-24 left-10 h-72 w-72 rounded-full bg-aurora-600/18 blur-3xl"></div>
+      </div>
+
+      <div class="relative flex h-full flex-col">
+        <div class="px-5 pt-4">
+          <div class="flex items-center justify-between text-white/80">
+            <div class="text-[13px] font-semibold tracking-wide">9:41</div>
+            <div class="flex items-center gap-2 text-[12px]">
+              <i class="fa-solid fa-signal"></i>
+              <i class="fa-solid fa-wifi"></i>
+              <div class="flex items-center gap-1">
+                <i class="fa-solid fa-battery-three-quarters"></i>
+                <span class="text-white/60">82%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 flex items-center justify-between">
+            <div>
+              <div class="text-[12px] text-white/60">Nutrition</div>
+              <div class="mt-1 text-[22px] font-semibold text-white">Smart Food Log</div>
+            </div>
+            <button class="micro halo flex h-10 w-10 items-center justify-center rounded-full border border-white/12 bg-white/6 text-white/80 shadow-glass-md">
+              <i class="fa-solid fa-bullseye"></i>
+            </button>
+          </div>
+
+          <div class="mt-4 flex items-center gap-3">
+            <div class="flex-1">
+              <label class="sr-only" for="food-search">Search food</label>
+              <div class="flex items-center gap-2 rounded-2xl border border-white/12 bg-white/6 px-4 py-3 shadow-glass-md">
+                <i class="fa-solid fa-magnifying-glass text-white/45"></i>
+                <input
+                  id="food-search"
+                  class="halo w-full bg-transparent text-[13px] text-white placeholder:text-white/35"
+                  placeholder="Search food, brand, ingredients…"
+                  value=""
+                />
+                <button class="micro halo flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white/70">
+                  <i class="fa-solid fa-barcode"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4 flex-1 overflow-hidden px-5 pb-5">
+          <div class="scrollbar h-full overflow-y-auto pr-1">
+            <div class="micro rounded-3xl border border-white/12 bg-white/6 p-4 shadow-soft-xl">
+              <div class="flex items-center justify-between">
+                <div class="text-[13px] font-semibold text-white">Today Targets</div>
+                <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] text-white/65">Auto-adjust</span>
+              </div>
+
+              <div class="mt-4 grid grid-cols-3 gap-3">
+                <div class="rounded-2xl border border-white/10 bg-white/5 p-3 shadow-glass-sm">
+                  <div class="text-[11px] text-white/55">Calories</div>
+                  <div class="mt-2 text-[16px] font-semibold text-white">1,420</div>
+                  <div class="mt-2 h-2 w-full rounded-full bg-white/8">
+                    <div class="h-full w-[62%] rounded-full bg-gradient-to-r from-sun-500/85 to-neon-600/70"></div>
+                  </div>
+                  <div class="mt-2 text-[10px] text-white/40">of 2,300</div>
+                </div>
+                <div class="rounded-2xl border border-white/10 bg-white/5 p-3 shadow-glass-sm">
+                  <div class="text-[11px] text-white/55">Protein</div>
+                  <div class="mt-2 text-[16px] font-semibold text-white">98g</div>
+                  <div class="mt-2 h-2 w-full rounded-full bg-white/8">
+                    <div class="h-full w-[71%] rounded-full bg-gradient-to-r from-sky-500/85 to-aurora-600/70"></div>
+                  </div>
+                  <div class="mt-2 text-[10px] text-white/40">goal 138g</div>
+                </div>
+                <div class="rounded-2xl border border-white/10 bg-white/5 p-3 shadow-glass-sm">
+                  <div class="text-[11px] text-white/55">Hydration</div>
+                  <div class="mt-2 text-[16px] font-semibold text-white">1.6L</div>
+                  <div class="mt-2 h-2 w-full rounded-full bg-white/8">
+                    <div class="h-full w-[58%] rounded-full bg-gradient-to-r from-sky-500/85 to-neon-600/70"></div>
+                  </div>
+                  <div class="mt-2 text-[10px] text-white/40">goal 2.8L</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 flex items-center justify-between">
+              <div class="text-[13px] font-semibold text-white">Quick Add</div>
+              <button class="halo rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] text-white/65">Favorites</button>
+            </div>
+
+            <div class="mt-3 grid grid-cols-4 gap-3">
+              <button class="micro halo flex flex-col items-center gap-2 rounded-3xl border border-white/12 bg-white/6 px-3 py-3 shadow-glass-md">
+                <i class="fa-solid fa-bowl-rice text-sun-500"></i>
+                <span class="text-[10px] text-white/60">Meal</span>
+              </button>
+              <button class="micro halo flex flex-col items-center gap-2 rounded-3xl border border-white/12 bg-white/6 px-3 py-3 shadow-glass-md">
+                <i class="fa-solid fa-mug-hot text-rose-500"></i>
+                <span class="text-[10px] text-white/60">Drink</span>
+              </button>
+              <button class="micro halo flex flex-col items-center gap-2 rounded-3xl border border-white/12 bg-white/6 px-3 py-3 shadow-glass-md">
+                <i class="fa-solid fa-apple-whole text-neon-500"></i>
+                <span class="text-[10px] text-white/60">Snack</span>
+              </button>
+              <button class="micro halo flex flex-col items-center gap-2 rounded-3xl border border-white/12 bg-white/6 px-3 py-3 shadow-glass-md">
+                <i class="fa-solid fa-seedling text-sky-500"></i>
+                <span class="text-[10px] text-white/60">Recipe</span>
+              </button>
+            </div>
+
+            <div class="mt-4 micro rounded-3xl border border-white/12 bg-white/6 p-4 shadow-glass-md">
+              <div class="flex items-center justify-between">
+                <div class="text-[13px] font-semibold text-white">Food Database</div>
+                <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] text-white/65">AI tags</span>
+              </div>
+
+              <div class="mt-3 space-y-3">
+                <button class="micro halo w-full rounded-2xl border border-white/10 bg-white/5 p-3 text-left">
+                  <div class="flex items-center gap-3">
+                    <img
+                      class="h-12 w-12 rounded-2xl object-cover"
+                      src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=240&q=70"
+                      alt="Salad"
+                    />
+                    <div class="flex-1">
+                      <div class="flex items-center justify-between">
+                        <div class="text-[12px] font-semibold text-white">Chicken Kale Salad</div>
+                        <span class="text-[11px] text-white/45">380 kcal</span>
+                      </div>
+                      <div class="mt-1 text-[11px] text-white/45">P 36g • C 24g • F 14g</div>
+                      <div class="mt-2 flex items-center gap-2 text-[10px] text-white/40">
+                        <span class="rounded-full border border-white/10 bg-white/5 px-2 py-0.5">High protein</span>
+                        <span class="rounded-full border border-white/10 bg-white/5 px-2 py-0.5">Low sugar</span>
+                      </div>
+                    </div>
+                  </div>
+                </button>
+
+                <button class="micro halo w-full rounded-2xl border border-white/10 bg-white/5 p-3 text-left">
+                  <div class="flex items-center gap-3">
+                    <img
+                      class="h-12 w-12 rounded-2xl object-cover"
+                      src="https://images.unsplash.com/photo-1523986371872-9d3ba2e2f5f0?auto=format&fit=crop&w=240&q=70"
+                      alt="Yogurt"
+                    />
+                    <div class="flex-1">
+                      <div class="flex items-center justify-between">
+                        <div class="text-[12px] font-semibold text-white">Greek Yogurt + Berries</div>
+                        <span class="text-[11px] text-white/45">210 kcal</span>
+                      </div>
+                      <div class="mt-1 text-[11px] text-white/45">P 18g • C 22g • F 6g</div>
+                      <div class="mt-2 flex items-center gap-2 text-[10px] text-white/40">
+                        <span class="rounded-full border border-white/10 bg-white/5 px-2 py-0.5">Gut-friendly</span>
+                        <span class="rounded-full border border-white/10 bg-white/5 px-2 py-0.5">Calcium</span>
+                      </div>
+                    </div>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <div class="mt-4 h-20"></div>
+          </div>
+        </div>
+
+        <div class="absolute bottom-0 left-0 right-0 px-6 pb-5">
+          <div class="rounded-3xl border border-white/12 bg-white/8 p-2 shadow-soft-xl backdrop-blur-xl">
+            <div class="grid grid-cols-4">
+              <button class="micro halo flex flex-col items-center gap-1 rounded-2xl py-2 text-white/75">
+                <i class="fa-solid fa-chart-simple"></i>
+                <span class="text-[10px] text-white/60">Dashboard</span>
+              </button>
+              <button class="micro halo flex flex-col items-center gap-1 rounded-2xl py-2 text-white/75">
+                <i class="fa-solid fa-dumbbell"></i>
+                <span class="text-[10px] text-white/60">Training</span>
+              </button>
+              <button class="micro halo flex flex-col items-center gap-1 rounded-2xl py-2 text-white/75">
+                <i class="fa-solid fa-bed"></i>
+                <span class="text-[10px] text-white/60">Sleep</span>
+              </button>
+              <button class="micro halo flex flex-col items-center gap-1 rounded-2xl py-2 text-white">
+                <i class="fa-solid fa-utensils text-sun-500"></i>
+                <span class="text-[10px] text-white/70">Nutrition</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
+
